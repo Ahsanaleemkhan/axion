@@ -1,0 +1,220 @@
+/* ══════════════════════════════════════
+   HEADER STYLES
+   ══════════════════════════════════════ */
+
+.site-header {
+    position: absolute;
+    top: 0;
+    left: 4px;
+    right: 4px;
+    z-index: 100;
+    width: calc(100% - 8px);
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Blue accent line at very top */
+.header-accent-line {
+    display: none;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0.85rem 2rem;
+}
+
+/* ── Logo ── */
+.header-logo {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    gap: 1px;
+}
+
+.logo-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: 3px;
+    line-height: 1;
+}
+
+.logo-subtitle {
+    font-size: 0.55rem;
+    font-weight: 500;
+    color: #64748b;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+/* ── Navigation ── */
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-link {
+    color: #334155;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-decoration: none;
+    transition: color 0.25s ease;
+    position: relative;
+    padding: 0.25rem 0;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(to right, #0EA5E9, #2563EB);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #0f172a;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* ── CTA Button ── */
+.header-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.4rem;
+    background: linear-gradient(to right, #0EA5E9, #2563EB);
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    border-radius: 50px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 12px rgba(14, 165, 233, 0.25);
+}
+
+.header-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 18px rgba(14, 165, 233, 0.4);
+    background: linear-gradient(to right, #38BDF8, #3B82F6);
+}
+
+/* ── Bottom border ── */
+.header-bottom-line {
+    height: 1px;
+    background: rgba(0, 0, 0, 0.06);
+    width: 100%;
+}
+
+/* ── Mobile hamburger ── */
+.mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 110;
+}
+
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 24px;
+}
+
+.hamburger span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: #0f172a;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.hamburger.open span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ── Mobile menu ── */
+.mobile-menu {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.5rem 2rem 2rem;
+    background: rgba(10, 10, 30, 0.97);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mobile-menu.active {
+    display: flex;
+}
+
+.mobile-link {
+    color: #e2e8f0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+    padding: 0.5rem 0;
+    transition: color 0.25s ease;
+}
+
+.mobile-link:hover {
+    color: #38BDF8;
+}
+
+.mobile-cta {
+    margin-top: 0.5rem;
+    width: 100%;
+    justify-content: center;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .header-nav {
+        display: none;
+    }
+
+    .header-cta:not(.mobile-cta) {
+        display: none;
+    }
+
+    .mobile-toggle {
+        display: block;
+    }
+
+    .header-inner {
+        padding: 0.75rem 1.25rem;
+    }
+
+    .logo-title {
+        font-size: 1.25rem;
+    }
+}

@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Axion — Next.js Frontend (Headless WordPress)
 
-## Getting Started
+Frontend for **Axion Critical Power Solutions** — powered by Next.js 14+ (App Router) with WordPress as a headless CMS via WPGraphQL.
 
-First, run the development server:
+## Tech Stack
+
+| Layer       | Technology                        |
+|-------------|-----------------------------------|
+| Frontend    | Next.js 14+ (App Router, TypeScript) |
+| CMS         | WordPress (Headless)              |
+| ACF         | Advanced Custom Fields PRO        |
+| API         | WPGraphQL + WPGraphQL for ACF     |
+| Styling     | Vanilla CSS (no Tailwind)         |
+| Images      | next/image with ISR               |
+
+## Setup
 
 ```bash
+cd axion
+npm install
+cp .env.local.example .env.local   # or create .env.local manually
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create `.env.local`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+NEXT_PUBLIC_WP_GRAPHQL_URL=https://admin.ahsan-aleem.dev/graphql
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+axion/
+├── app/
+│   ├── globals.css          # Global styles, reset, responsive helpers
+│   ├── layout.tsx           # Root layout
+│   └── page.tsx             # Home page (fetches hero data)
+├── components/
+│   ├── HeroSection.tsx      # Server component — renders hero
+│   └── HeroButtons.tsx      # Client component — CTA hover states
+├── lib/
+│   ├── graphql.ts           # Reusable GraphQL fetch utility
+│   └── queries/
+│       └── hero.ts          # Hero section query, types & fetcher
+├── .env.local               # GraphQL endpoint URL
+├── next.config.ts           # Image domains config
+└── README.md                # This file
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## WordPress Backend Setup (Completed ✅)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Required Plugins
+- Advanced Custom Fields PRO
+- WPGraphQL
+- WPGraphQL for ACF
 
-## Deploy on Vercel
+### ACF Fields Registered (31 fields)
+All fields are registered via PHP code in `functions.php`:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Category        | Fields |
+|-----------------|--------|
+| Background      | Desktop image, Mobile image, Overlay color, Overlay opacity |
+| Heading         | Text, Color |
+| Subheading      | Text, Color |
+| CTA Primary     | Label, URL, New tab, Icon, Gradient start/end, Direction, Text color, Border radius, Hover gradient start/end |
+| CTA Secondary   | Label, URL, New tab, Background, Text color, Border color, Border radius, Hover bg/text |
+| Layout          | Min height, Alignment, Max width |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Progress Tracker
+
+### ✅ Completed
+- [x] ACF fields defined (31 fields for Hero Section)
+- [x] Options page registered in WordPress (`hero-section`)
+- [x] Fields registered programmatically via PHP (no manual setup)
+- [x] Next.js app initialized (TypeScript, App Router)
+- [x] GraphQL utility created (`lib/graphql.ts`)
+- [x] Hero data fetcher + TypeScript interfaces (`lib/queries/hero.ts`)
+- [x] HeroSection server component
+- [x] HeroButtons client component (gradient + hover from backend)
+- [x] Responsive CSS (desktop/mobile image switching)
+- [x] next.config.ts configured for WP image domain
+
+### 🔲 Upcoming
+- [ ] Verify GraphQL query returns hero data
+- [ ] Test hero rendering with live backend data
+- [ ] Add more sections (About, Services, etc.)
+- [ ] SEO meta tags
+- [ ] Production deployment
